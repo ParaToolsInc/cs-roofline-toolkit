@@ -1,4 +1,8 @@
-The Roofline Visualizer is implemented in JavaFX and requires Java version 8 or greater to run. Launch the visualizer from the command line by running the script RooflineVisualizer.sh inside the directory containing RooflineChart.jar. Alternatively run the jar directoy with the command "java -jar \{path to jar\}/RooflineChart.jar".
+The Roofline Visualizer is implemented in JavaFX and requires Java version 8 or greater to run. Java 11 and later do not include JavaFX: install a JavaFX SDK from https://openjfx.io and set the environment variable \texttt{PATH\_TO\_FX} to its \texttt{lib} directory. Launch the visualizer from the command line by running the script rooflineVisualizer.sh inside the directory containing RooflineChart.jar. RooflineChart.jar loads its libraries from the RooflineViewPart directory next to it. Alternatively run the jar directly with the command "java -jar \{path to jar\}/RooflineChart.jar", adding these options before \texttt{-jar} on Java 11 and later:
+\begin{verbatim}
+--module-path "$PATH_TO_FX"
+--add-modules javafx.controls,javafx.swing
+\end{verbatim}
 
 After launching the Roofline Visualizer you can load Roofline .json files from the local filesystem with the Load button. Roofline .json files are generated when the ERT is run. Alternatively you may load the remote Roofline repository hosted by the University of Oregon by clicking on the "Load Remote" button. The remote repository contains a selection of oofline data collected from an array of computing platforms. 
 
